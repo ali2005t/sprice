@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة المعلم!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* أنيميشن الألوان المجنونة للخلفية */
+        @keyframes rgb-background {
+            0% { background-color: #ff0000; }
+            14% { background-color: #ff7f00; }
+            28% { background-color: #ffff00; }
+            42% { background-color: #00ff00; }
+            57% { background-color: #0000ff; }
+            71% { background-color: #ff00ff; }
+            85% { background-color: #00ffff; }
+            100% { background-color: #ff0000; }
+        }
+        .crazy-bg {
+            animation: rgb-background 0.3s infinite; /* سرعة الرعشة */
+        }
+
+        /* أنيميشن شريط الأخبار */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            animation: marquee 4s linear infinite;
+        }
+
+        /* أنيميشن الاهتزاز للرسالة */
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-2px, -2px) rotate(-2deg); }
+            20% { transform: translate(-4px, 0px) rotate(2deg); }
+            30% { transform: translate(4px, 2px) rotate(0deg); }
+            40% { transform: translate(2px, -2px) rotate(2deg); }
+            50% { transform: translate(-2px, 2px) rotate(-2deg); }
+            60% { transform: translate(-4px, 2px) rotate(0deg); }
+            70% { transform: translate(4px, 2px) rotate(-2deg); }
+            80% { transform: translate(-2px, -2px) rotate(2deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(2px, -2px) rotate(-2deg); }
+        }
+        .shake-text {
+            animation: shake 0.2s infinite;
+        }
+
+        /* زرار البداية ينبض */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .animate-pulse-fast {
+            animation: pulse 0.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-hidden w-full h-screen font-sans">
+
+    <!-- الشاشة الأولى (عشان نشغل الأغنية لازم يدوس) -->
+    <div id="welcome-screen" class="absolute inset-0 flex flex-col items-center justify-center z-50 bg-black">
+        <h1 class="text-4xl md:text-6xl font-bold mb-10 text-yellow-400 text-center drop-shadow-[0_0_10px_rgba(255,255,0,0.8)]">
+            عيد ميلاد مين النهاردة؟ 🤫
+        </h1>
+        <button id="start-btn" class="animate-pulse-fast px-10 py-5 bg-red-600 hover:bg-red-700 text-white text-3xl md:text-4xl font-extrabold rounded-2xl border-4 border-dashed border-white shadow-[0_0_30px_rgba(255,0,0,1)] transition-all cursor-pointer">
+            افتح المفاجأة يا بطل 🎁🧨
+        </button>
+    </div>
+
+    <!-- شاشة المفاجأة المجنونة -->
+    <div id="surprise-screen" class="hidden absolute inset-0 flex flex-col items-center justify-center w-full h-full crazy-bg z-40">
+        
+        <!-- شريط الأساطير بيتحرك فوق -->
+        <div class="absolute top-5 w-full overflow-hidden bg-black py-3 border-y-8 border-yellow-400 z-50">
+            <div class="animate-marquee whitespace-nowrap text-4xl md:text-6xl font-black text-cyan-400 drop-shadow-[0_0_5px_rgba(0,255,255,0.8)]">
+                اساطير وحاسب كده طب ببص 🚀🔥 اساطير وحاسب كده طب ببص 🚀🔥 اساطير وحاسب كده طب ببص 🚀🔥
+            </div>
+        </div>
+
+        <!-- الرسالة الكبيرة -->
+        <div class="z-10 bg-black/90 border-8 border-dashed border-green-500 p-6 md:p-12 rounded-3xl shadow-[0_0_50px_rgba(0,255,0,1)] max-w-5xl text-center mx-4 shake-text mt-16">
+            <h1 class="text-4xl md:text-7xl font-extrabold leading-tight">
+                <span class="text-red-500">اخويا الجدع الواطي</span><br>
+                <span class="text-blue-400">الفخم يعم موسكو ياعم</span><br>
+                <span class="text-yellow-400">هو الاستاذ رافت</span><br>
+                <span class="text-fuchsia-500">ياعم الظابط ياعم</span>
+                              <span class="text-fuchsia-500">الي مرتبط ب  دستة بنات ياعم </span>
+                              <span class="text-fuchsia-500">الي خاطف قلب البنات يعم  </span>
+
+            </h1>
+        </div>
+
+        <!-- صورة مضحكة متحركة -->
+        <img src="https://media.giphy.com/media/3o7qE1Thg4KxFpMGZa/giphy.gif" alt="[صورة متحركة للرقص]" class="mt-8 rounded-full border-8 border-white w-48 h-48 md:w-64 md:h-64 object-cover shadow-[0_0_30px_rgba(255,255,255,1)] shake-text" style="animation-delay: 0.1s;">
+
+        <!-- شريط الأساطير بيتحرك تحت برضه -->
+        <div class="absolute bottom-5 w-full overflow-hidden bg-black py-3 border-y-8 border-pink-500 z-50">
+            <div class="animate-marquee whitespace-nowrap text-4xl md:text-6xl font-black text-lime-400 drop-shadow-[0_0_5px_rgba(0,255,0,0.8)]" style="animation-direction: reverse;">
+                اساطير وحاسب كده طب ببص 🚀🔥 اساطير وحاسب كده طب ببص 🚀🔥 اساطير وحاسب كده طب ببص 🚀🔥
+            </div>
+        </div>
+
+        <!-- حاوية الأغنية (يوتيوب) -->
+        <div id="audio-container" class="hidden"></div>
+    </div>
+
+    <script>
+        document.getElementById('start-btn').addEventListener('click', () => {
+            // إخفاء شاشة البداية
+            document.getElementById('welcome-screen').classList.add('hidden');
+            
+            // إظهار المفاجأة المجنونة
+            const surpriseScreen = document.getElementById('surprise-screen');
+            surpriseScreen.classList.remove('hidden');
+            
+            // تشغيل أغنية شعبي في الخلفية عبر يوتيوب
+            const audioContainer = document.getElementById('audio-container');
+            // حطيت لينك مهرجان عشوائي، بيشتغل تلقائي بمجرد ما الزرار يتداس
+            audioContainer.innerHTML = '<iframe width="1" height="1" src="https://www.youtube.com/embed/V_YlR_gD9Wc?autoplay=1&controls=0&showinfo=0&autohide=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        });
+    </script>
+</body>
+</html>
